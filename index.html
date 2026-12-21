@@ -502,7 +502,7 @@ body.gdrk #app{filter:brightness(.05) contrast(2)}
 .credits{position:fixed;inset:0;z-index:50;background:#050302;display:flex;flex-direction:column}
 .crv{flex:1;position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 .roll{position:absolute;left:0;right:0;top:0;text-align:center;padding:0 18px;animation:roll linear forwards;color:#e8d6b0}
-@keyframes roll{from{transform:translateY(100vh)}to{transform:translateY(-100%)}}
+@keyframes roll{from{transform:translateY(62vh)}to{transform:translateY(-100%)}}
 .cr-t{font-family:var(--fd);font-size:2.4em;line-height:1.05;color:#ffcf7a;margin-bottom:.5em}
 .cr-t small{font-size:.6em;color:#e8d6b0}
 .cr-s{margin-bottom:3.2em;color:var(--mu)}
@@ -1046,11 +1046,11 @@ function duelResolve(){
 function duelNext(){ const D=G.duel; if(D&&D.again){ const a=D.again; duelStart(a,D.online); } }
 
 /* ===================== IL RISVEGLIO =====================
-   Se il Motore Primo (la media della Risonanza) arriva a 80, Tesla si sveglia: niente più giorno.
+   Se il Motore Primo (la media della Risonanza) arriva a 100, Tesla si sveglia: niente più giorno.
    Nell'Ultima Notte tutti i vivi tagliano in segreto un cavo. Ogni round un solo cavo è quello giusto.
    Ogni innocente conosce un cavo sbagliato; gli impostori sanno qual è quello giusto, ma il loro taglio
    carica sempre il Motore. Tra un round e l'altro potete allontanare qualcuno dal Motore. */
-const WAKE={at:80,start:50,good:10,bad:5,sab:10,rounds:3};
+const WAKE={at:100,start:50,good:10,bad:5,sab:10,rounds:3};
 const CABLES=['rosso','blu','verde'];
 const wakeDue=()=>!G.winner&&!G.wk&&!G.wkDone&&(G.ris||0)>=WAKE.at;
 function wakeStart(){ G.wk={r:1,charge:WAKE.start,ex:[],ch:{},log:[],k:0,show:false,exDone:false}; wakeRound(); G.phase='wake'; histDay().d.push('⚙ Il Motore Primo ha superato '+WAKE.at+': Tesla si è svegliato. Comincia l\'Ultima Notte.'); }
@@ -1151,7 +1151,7 @@ Da **50** in su, sul tuo schermo può comparire all'improvviso un **volto**, con
 Prima di ogni prova si leggono le regole; poi ognuno preme **Sono pronto!** e parte il conto alla rovescia. Con un telefono si gioca a turno, online tutti insieme. Se due finiscono pari all'ultimo posto, si rifà tra loro con un'altra prova; dopo tre prove ancora pari, non esce nessuno.`},
  {t:'Il Vascello',x:`Se nella preparazione è attivo, uno degli impostori è il **Vascello**: lo sanno solo gli impostori. La **prima** volta che viene votato fuori, Tesla salta nel corpo del vivo con più Risonanza, che diventa impostore. Il salto si vede: tutti scoprono che chi è uscito era Tesla, ma non sanno dove è finito.`},
  {t:'Gli Eco',x:`Chi muore non esce davvero: diventa un **Eco di Tesla**. Ogni notte, dopo i vivi, può **annebbiare** un vivo (+8 di Risonanza), infilare **un falso indizio** nel giornale (uno solo per notte) oppure riposare. Se vince Tesla, vincono anche gli Eco. Chi abbandona la partita non diventa Eco.`},
- {t:'Il Risveglio',x:`Se all'alba il **Motore Primo** arriva a **80**, Tesla si sveglia: il giorno non arriva più, comincia **l'Ultima Notte**.
+ {t:'Il Risveglio',x:`Se all'alba il **Motore Primo** arriva a **100**, Tesla si sveglia: il giorno non arriva più, comincia **l'Ultima Notte**.
 
 Il Motore parte da 50. In ogni round ognuno taglia in segreto un cavo tra **rosso, blu e verde**: uno solo è giusto. Ogni innocente conosce un cavo **sbagliato**; gli impostori conoscono quello giusto, ma il loro taglio carica sempre il Motore. Ogni taglio giusto toglie 10, ogni taglio sbagliato aggiunge 5, ogni impostore aggiunge 10.
 
@@ -2441,7 +2441,7 @@ function sPages(P,title,endA,endL){
 
 function sGame(){
  const ph=G.phase;
- if(ph==='intro'){ const i=Math.min(U.pg,COMIC.length-1); return introCmx(i,COMIC.length,'pp','pn','intro_go',plq('Distribuire i ruoli','intro_go')); }
+ if(ph==='intro'){ const i=Math.min(U.pg,COMIC.length-1); return introCmx(i,COMIC.length,'pp','pn','intro_go',btn('Distribuire i ruoli','intro_go','sec')); }
  if(ph==='deal'){
   const i=G.k;
   if(!U.open){ const c=cover(i,(i===0?'<div class="txt">'+md('Ognuno, a turno, scopre chi è. Leggi in silenzio, poi copri lo schermo e passa il telefono.')+'</div>':'')+'<div class="cbm"></div>'); return {a:'convoglio',h:head('I ruoli','Distribuzione segreta · '+(i+1)+' di '+G.pl.length),b:c.b,f:c.f}; }
@@ -2555,7 +2555,7 @@ function sWake(){
  const i=O[W.k];
  if(!U.open){
   if(W.r===1&&W.k===0)GL.scareOnce('wake'+G.day,900);
-  const lead=W.k===0?(W.r===1?quote('Nikola Tesla',A.bust.tessar_young.u,'Mi avete svegliato. Grazie.')+'<div class="txt">'+md('Il Motore Primo ha superato **'+WAKE.at+'**: Tesla si è svegliato, e il giorno non arriva più. Ognuno, in segreto, taglia un cavo. Ogni taglio giusto toglie **'+WAKE.good+'** al Motore, ogni taglio sbagliato aggiunge **'+WAKE.bad+'**, e ogni impostore lo carica di **'+WAKE.sab+'**. A **0** vincono gli innocenti, a **100** vince Tesla; dopo '+WAKE.rounds+' round conta se il Motore è sotto la metà.')+'</div>':'')+motorBar(W.charge):'';
+  const lead=W.k===0?(W.r===1?quote('Nikola Tesla',A.bust.tessar_young.u,'Mi avete svegliato. Grazie.')+'<div class="txt">'+md('Il Motore Primo è arrivato a **'+WAKE.at+'**: Tesla si è svegliato, e il giorno non arriva più. Ognuno, in segreto, taglia un cavo. Ogni taglio giusto toglie **'+WAKE.good+'** al Motore, ogni taglio sbagliato aggiunge **'+WAKE.bad+'**, e ogni impostore lo carica di **'+WAKE.sab+'**. A **0** vincono gli innocenti, a **100** vince Tesla; dopo '+WAKE.rounds+' round conta se il Motore è sotto la metà.')+'</div>':'')+motorBar(W.charge):'';
   const c=cover(i,lead); return {a:'motore',c:'wakec',h:head('L\'Ultima Notte','Round '+W.r+' · '+(W.k+1)+' di '+O.length),b:c.b,f:c.f};
  }
  const b=motorBar(W.charge)+wakeClue(G.pl[i].imp,W.clue[i])+cableBtns(U.d,'sel')+(U.d.cab!=null?'<div class="selc">Scelta: <b>cavo '+CABLES[U.d.cab]+'</b></div>':'');
@@ -3095,7 +3095,7 @@ const ONL=(function(){
   const m=me(), ph=G.phase, host=O.v.host;
   if(ph==='intro'){
    const i=Math.min(O.pg,COMIC.length-1);
-   return introCmx(i,COMIC.length,'o_pp','o_pn','o_skip_intro',ackF('Distribuire i ruoli','o_next'));
+   return introCmx(i,COMIC.length,'o_pp','o_pn','o_skip_intro',ackF('Distribuire i ruoli','o_next',true));
   }
   if(ph==='deal'){
    if(G.ready)return {a:'convoglio',h:head('I ruoli','In attesa'),b:cardOn(false)+wait('Aspettiamo che tutti abbiano letto il proprio ruolo · ancora '+G.waiting),f:absentBtn()};
@@ -3211,13 +3211,13 @@ const ONL=(function(){
    return {a:'motore',c:'wakec',h:head('Round '+W.rec.r+' di '+WAKE.rounds,'L\'Ultima Notte'),b:b,f:ackF(O.d.wx==null?'Prossimo round':'Allontana '+esc(G.pl[O.d.wx].name),'o_wakeex')};
   }
   if(W.r===1)GL.scareOnce('wake'+G.day,900);
-  const intro=W.r===1?quote('Nikola Tesla',A.bust.tessar_young.u,'Mi avete svegliato. Grazie.')+'<div class="txt">'+md('Il Motore Primo ha superato **'+WAKE.at+'**: Tesla si è svegliato. Ognuno taglia in segreto un cavo: ogni taglio giusto toglie **'+WAKE.good+'**, ogni taglio sbagliato aggiunge **'+WAKE.bad+'**, ogni impostore carica **'+WAKE.sab+'**. A **0** vincono gli innocenti, a **100** Tesla; dopo '+WAKE.rounds+' round conta se il Motore è sotto la metà.')+'</div>':'';
+  const intro=W.r===1?quote('Nikola Tesla',A.bust.tessar_young.u,'Mi avete svegliato. Grazie.')+'<div class="txt">'+md('Il Motore Primo è arrivato a **'+WAKE.at+'**: Tesla si è svegliato. Ognuno taglia in segreto un cavo: ogni taglio giusto toglie **'+WAKE.good+'**, ogni taglio sbagliato aggiunge **'+WAKE.bad+'**, ogni impostore carica **'+WAKE.sab+'**. A **0** vincono gli innocenti, a **100** Tesla; dopo '+WAKE.rounds+' round conta se il Motore è sotto la metà.')+'</div>':'';
   if(!W.mine||W.done)return {a:'motore',c:'wakec',h:head('L\'Ultima Notte','Round '+W.r),b:intro+motorBar(W.charge)+(W.ex.length?'<div class="mut sm">'+md('Lontani dal Motore: **'+nmL(W.ex)+'**.')+'</div>':'')+wait((W.done?'Hai tagliato. ':'')+'Ancora '+W.waiting+' da tagliare.'),f:absentBtnAny()};
   const b=intro+motorBar(W.charge)+wakeClue(m.imp,W.clue)+cableBtns(O.d,'o_sel')+(O.d.cab!=null?'<div class="selc">Scelta: <b>cavo '+CABLES[O.d.cab]+'</b></div>':'')+(O.err?'<div class="err">'+esc(O.err)+'</div>':'');
   return {c:m.imp?'nv wakec':'wakec',h:head('Il tuo cavo','Round '+W.r),b:b,f:plq('Taglia','o_cab',O.d.cab==null||O.busy?' disabled':'')};
  }
  /* "Ho capito": gli altri segnalano di aver letto; l'host vede quanti e, se manca qualcuno, deve toccare due volte */
- const ackF=(label,act)=>{ const G=g(), K=G&&G.ack; if(O.v.host){ if(!K||K.n>=K.need)return plq(label,act); return plq(label+' · '+K.n+'/'+K.need,'o_ackgo',' data-go="'+act+'"'); } if(!K)return wait('Aspettate l\'host'); return K.me?wait('Hai letto ('+K.n+' di '+K.need+'). Aspettate l\'host.'):plq('Ho capito','o_ack'); };
+ const ackF=(label,act,sm)=>{ const G=g(), K=G&&G.ack, P=sm?(l,x,e)=>btn(l,x,'sec',e):plq; if(O.v.host){ if(!K||K.n>=K.need)return P(label,act); return P(label+' · '+K.n+'/'+K.need,'o_ackgo',' data-go="'+act+'"'); } if(!K)return sm?btn('Aspettate l\'host','x','sec',' disabled'):wait('Aspettate l\'host'); return K.me?(sm?btn('Hai letto ('+K.n+'/'+K.need+')','x','sec',' disabled'):wait('Hai letto ('+K.n+' di '+K.need+'). Aspettate l\'host.')):P('Ho capito','o_ack'); };
  const absentBtnAny=()=>{ const G=g(); return O.v.host&&G.pl.some(p=>p.alive&&p.conn!==1)?btn('Procedi senza chi è disconnesso','o_skip','ghost'):''; };
  function sVoteOn(){
   const G=g(), V=G.vt, ball=!!V.cands, t=ball?'Ballottaggio':'La votazione', host=O.v.host;

@@ -510,11 +510,11 @@ function duelResolve(){
 function duelNext(){ const D=G.duel; if(D&&D.again){ const a=D.again; duelStart(a,D.online); } }
 
 /* ===================== IL RISVEGLIO =====================
-   Se il Motore Primo (la media della Risonanza) arriva a 80, Tesla si sveglia: niente più giorno.
+   Se il Motore Primo (la media della Risonanza) arriva a 100, Tesla si sveglia: niente più giorno.
    Nell'Ultima Notte tutti i vivi tagliano in segreto un cavo. Ogni round un solo cavo è quello giusto.
    Ogni innocente conosce un cavo sbagliato; gli impostori sanno qual è quello giusto, ma il loro taglio
    carica sempre il Motore. Tra un round e l'altro potete allontanare qualcuno dal Motore. */
-const WAKE={at:80,start:50,good:10,bad:5,sab:10,rounds:3};
+const WAKE={at:100,start:50,good:10,bad:5,sab:10,rounds:3};
 const CABLES=['rosso','blu','verde'];
 const wakeDue=()=>!G.winner&&!G.wk&&!G.wkDone&&(G.ris||0)>=WAKE.at;
 function wakeStart(){ G.wk={r:1,charge:WAKE.start,ex:[],ch:{},log:[],k:0,show:false,exDone:false}; wakeRound(); G.phase='wake'; histDay().d.push('⚙ Il Motore Primo ha superato '+WAKE.at+': Tesla si è svegliato. Comincia l\'Ultima Notte.'); }

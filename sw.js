@@ -1,6 +1,6 @@
 /* Barathrum: la pagina del gioco resta salvata sul telefono, così si apre anche senza rete
    (per giocare su un telefono solo). L'online passa sempre dal server. */
-const C='barathrum-v25';
+const C='barathrum-v26';
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/manifest4.webmanifest','/icon2-192.png','/icon2-512.png'])).then(()=>self.skipWaiting())); });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())); });
 self.addEventListener('fetch',e=>{
