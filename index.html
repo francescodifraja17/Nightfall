@@ -2367,7 +2367,7 @@ function cmx(P,f,dots){
  return {full:'<div class="cmx'+(P.fx?' fx-'+P.fx:'')+'"><div class="cimg" style="background-image:url('+A.cmx[P.k]+')"></div><div class="cvig"></div>'+(dots||'')+'<div class="ccap">'+cap+'</div><div class="cft">'+f+'</div></div>'};
 }
 function introCmx(i,n,back,next,skip,last){
- return cmx(COMIC[i],'<div class="row2">'+(i?btn('◀',back,'sec nar'):'')+(i<n-1?btn('Salta',skip,'sec')+plq('Avanti',next):last)+'</div>','<div class="dots cdots">'+COMIC.map((x,k)=>'<i'+(k===i?' class="on"':'')+'></i>').join('')+'</div>');
+ return cmx(COMIC[i],'<div class="row2">'+btn('◀',back,'sec nar',i?'':' disabled')+(i<n-1?btn('Salta',skip,'sec'):last)+btn('▶',next,'sec nar',i<n-1?'':' disabled')+'</div>','<div class="dots cdots">'+COMIC.map((x,k)=>'<i'+(k===i?' class="on"':'')+'></i>').join('')+'</div>');
 }
 /* ---------- i "?" delle impostazioni ---------- */
 const HELP={
@@ -2416,8 +2416,7 @@ function sChars(){
 }
 /* ---------- i titoli di coda ---------- */
 const FD='Francesco Difraja';
-const CREDITS=[['Ideazione',FD],['Regia',FD],['Sceneggiatura',FD],['Programmazione',FD],['Direzione artistica',FD],['Musiche',FD],
- ['Fornitura di fumo nero sfuso',FD],['Responsabile delle lanterne che si spengono da sole',FD],['Pettinatore ufficiale dei baffi di Tesla',FD],['Ufficio reclami dei morti',FD],
+const CREDITS=[['Pettinatore ufficiale dei baffi di Tesla',FD],['Fornitura di fumo nero sfuso',FD],['Responsabile delle lanterne che si spengono da sole',FD],['Ufficio reclami dei morti',FD],
  ['Psicologo dei Tesla (in ferie)',FD],['Avvocato del Ricattatore',FD],['Controfigura dei Gemelli (entrambi)',FD],['Stuntman del Reduce',FD],['Allenatore di valvole',FD],
  ['Insegnante di dattilografia per duellanti',FD],['Doppiatore dei silenzi',FD],['Traduttore dal fumo all\'italiano',FD],['Assaggiatore di vapore',FD],
  ['Lucidatore di ottone a mano libera',FD],['Consulente per i cavi (non quello rosso)',FD],['Esperto in deragliamenti',FD],['Revisore dei conti del Dirigente',FD],
@@ -2426,6 +2425,7 @@ const CREDITS=[['Ideazione',FD],['Regia',FD],['Sceneggiatura',FD],['Programmazio
  ['Ufficio oggetti smarriti, reparto cappelli',FD],['Meteorologo di New York, 1960',FD],['Fornitore ufficiale di cappotti',FD],['Istruttore di nuoto nella nebbia',FD],
  ['Allevatore di piccioni della metropolitana',FD],['Esorcista part-time',FD],['Pilota del dirigibile sullo sfondo',FD],['Barista del Blue Valve',FD],
  ['Responsabile dei jumpscare (si scusa)',FD],['Quello che ha detto «dai, un\'ultima partita»',FD],['Mascotte',FD],['Catering',FD],['Pulizie dopo il Nerofondo',FD],
+ ['Ideazione',FD],['Regia',FD],['Sceneggiatura',FD],['Programmazione',FD],['Direzione artistica',FD],['Musiche',FD],
  ['Si ringrazia',FD],['Sviluppo di Francesco Difraja','La mamma di Francesco Difraja']];
 function sCredits(){
  const roll='<div class="cr-t">Blacksteam<br><small>Nightfall</small></div><div class="cr-s">un gioco di<br><b>'+FD+'</b></div>'+
