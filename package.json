@@ -1,0 +1,16 @@
+{
+  "name": "blacksteam-nightfall",
+  "version": "1.0.0",
+  "description": "Blacksteam: Nightfall online",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "socket.io": "^4.7.5"
+  }
+}
