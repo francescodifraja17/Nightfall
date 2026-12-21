@@ -472,11 +472,19 @@ body.gdrk #app{filter:brightness(.05) contrast(2)}
 @keyframes mgg1{0%,88%{filter:none}90%{filter:hue-rotate(160deg) contrast(1.4)}94%{filter:invert(.2)}}
 @keyframes mgg2{0%,70%{filter:none;transform:none}74%{filter:hue-rotate(200deg) contrast(1.6);transform:skewX(4deg)}80%{filter:invert(.35)}86%{transform:translateX(-6px)}}
 /* ===== jumpscare ===== */
-.jsc{position:fixed;inset:0;z-index:9800;background:#000;pointer-events:none;overflow:hidden}
-.jsc .jsi{position:absolute;inset:-6%;background-size:cover;background-position:center 30%;filter:contrast(1.7) saturate(.6) brightness(1.15);animation:jsz 1.15s cubic-bezier(.1,.9,.2,1) forwards}
-.jsc .jsn{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 2px,transparent 2px 4px),radial-gradient(ellipse,transparent 30%,rgba(120,0,0,.65) 85%);mix-blend-mode:screen;animation:jsn 1.15s steps(1) forwards}
-@keyframes jsz{0%{transform:scale(.35) rotate(-4deg);opacity:0}6%{transform:scale(1.18) rotate(2deg);opacity:1}14%{transform:scale(1.05) translate(-2%,1%)}22%{transform:scale(1.22) translate(2%,-1%);filter:contrast(2.2) invert(.12) hue-rotate(160deg)}30%{transform:scale(1.12);filter:contrast(1.7) saturate(.6) brightness(1.15)}80%{opacity:1}100%{transform:scale(1.3);opacity:0}}
-@keyframes jsn{0%{opacity:1}40%{opacity:.6}60%{opacity:1}100%{opacity:0}}
+.jsc{position:fixed;inset:0;z-index:9800;background:#000;pointer-events:none;overflow:hidden;animation:jsbg 1.7s steps(1) forwards}
+@keyframes jsbg{0%{background:#fff}4%{background:#000}46%{background:#b00}50%{background:#000}100%{background:#000}}
+.jsc .jsi{position:absolute;inset:-10%;background-size:cover;background-position:center 30%;opacity:0}
+.jsc .j1{animation:js1 .85s cubic-bezier(.05,1.4,.3,1) forwards}
+.jsc .j2{animation:js2 .9s cubic-bezier(.05,1.4,.3,1) .8s forwards}
+@keyframes js1{0%{opacity:1;transform:scale(.15) rotate(-12deg);filter:contrast(2) brightness(2)}9%{transform:scale(1.45) rotate(5deg);filter:contrast(2.4) saturate(.3) brightness(1.3)}16%{transform:scale(1.25) translate(-4%,3%) rotate(-3deg);filter:contrast(2.4) invert(.9) hue-rotate(180deg)}22%{transform:scale(1.5) translate(4%,-2%);filter:contrast(2.2) saturate(.4)}34%{transform:scale(1.32) translate(-3%,-3%) rotate(2deg)}46%{transform:scale(1.4) translate(3%,2%) rotate(-2deg);filter:contrast(2.6) sepia(1) hue-rotate(-40deg) saturate(4)}60%{transform:scale(1.35)}100%{opacity:1;transform:scale(1.42) translate(-2%,1%);filter:contrast(2) saturate(.4)}}
+@keyframes js2{0%{opacity:1;transform:scale(2.2);filter:contrast(2.6) brightness(2.2)}8%{transform:scale(1.2) rotate(-6deg);filter:contrast(2.4) invert(1)}14%{transform:scale(1.55) rotate(4deg);filter:contrast(2.3) saturate(.3)}26%{transform:scale(1.35) translate(3%,-3%)}40%{transform:scale(1.5) translate(-3%,2%) rotate(-3deg);filter:contrast(2.6) sepia(1) hue-rotate(-40deg) saturate(4)}70%{opacity:1;transform:scale(1.6)}100%{opacity:0;transform:scale(2.4);filter:brightness(3)}}
+.jsc .jsr{position:absolute;inset:0;background:radial-gradient(ellipse,transparent 25%,rgba(160,0,0,.75) 80%);mix-blend-mode:multiply;animation:jsr .25s steps(2) infinite}
+@keyframes jsr{0%{opacity:1}50%{opacity:.35}}
+.jsc .jsn{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.1) 0 2px,transparent 2px 4px);mix-blend-mode:screen;animation:jsn .12s steps(2) infinite}
+@keyframes jsn{0%{transform:translateY(0)}50%{transform:translateY(3px)}}
+html.jsk body{animation:jsk .09s linear infinite}
+@keyframes jsk{0%{transform:translate(0,0)}25%{transform:translate(-14px,9px)}50%{transform:translate(12px,-11px)}75%{transform:translate(-9px,-6px)}100%{transform:translate(8px,10px)}}
 /* ===== la morte di notte: tre tavole ===== */
 .kla{position:fixed;inset:0;z-index:9700;background:#000;pointer-events:none;overflow:hidden;transition:opacity .4s}
 .kla.out{opacity:0}
@@ -1297,12 +1305,13 @@ const GL=(function(){
   if(typeof MGP!=='undefined'&&MGP.live)return false;
   const now=Date.now(); if(!force&&now-lastScare<150000)return false; lastScare=now;
   const imgs=((A.scare&&A.scare.length)?A.scare:[A.bust.eco&&A.bust.eco.u,A.bust.tessar_old&&A.bust.tessar_old.u,A.bust.tessar_young&&A.bust.tessar_young.u]).filter(Boolean);
+  const a=pick(imgs), b=imgs.length>1?pick(imgs.filter(x=>x!==a)):a;
   const el=document.createElement('div'); el.className='jsc';
-  el.innerHTML='<div class="jsi" style="background-image:url('+pick(imgs)+')"></div><div class="jsn"></div>';
-  document.body.appendChild(el); document.body.classList.add('gshk');
+  el.innerHTML='<div class="jsi j1" style="background-image:url('+a+')"></div><div class="jsi j2" style="background-image:url('+b+')"></div><div class="jsr"></div><div class="jsn"></div>';
+  document.documentElement.appendChild(el); document.documentElement.classList.add('jsk');
   try{ MUS.scream(); }catch(e){}
-  try{ navigator.vibrate&&navigator.vibrate([450,70,250,70,700]); }catch(e){}
-  setTimeout(()=>{ el.remove(); document.body.classList.remove('gshk'); },1150);
+  try{ navigator.vibrate&&navigator.vibrate([700,40,200,40,200,40,900]); }catch(e){}
+  setTimeout(()=>{ el.remove(); document.documentElement.classList.remove('jsk'); },1700);
   return true;
  }
  /* ---------- i dispetti dei morti (online): arrivano dal server, ognuno una volta sola ---------- */
@@ -2089,25 +2098,31 @@ const MUS=(function(){
  function scream(){
   try{ if(!init())return false; if(ac.state!=='running')ac.resume(); if(!unlocked&&ac.state!=='running')return false; }catch(e){ return false; }
   try{
-   const t=ac.currentTime+.01, out=ac.createGain(), lim=ac.createDynamicsCompressor(), dist=ac.createWaveShaper();
-   const cv=new Float32Array(1024); for(let i=0;i<1024;i++){ const x=i/511.5-1; cv[i]=Math.tanh(x*6); } dist.curve=cv;
-   lim.threshold.value=-6; lim.ratio.value=12; lim.attack.value=.002; lim.release.value=.1;
-   out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(1,t+.008); out.gain.setValueAtTime(1,t+.9); out.gain.exponentialRampToValueAtTime(.001,t+1.5);
-   dist.connect(out); out.connect(lim); lim.connect(ac.destination);
-   const len=Math.floor(ac.sampleRate*1.5), buf=ac.createBuffer(1,len,ac.sampleRate), d=buf.getChannelData(0); for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
-   const ns=ac.createBufferSource(); ns.buffer=buf; const bp=ac.createBiquadFilter(); bp.type='bandpass'; bp.frequency.setValueAtTime(2600,t); bp.frequency.exponentialRampToValueAtTime(900,t+1.2); bp.Q.value=1.2;
-   const ng=ac.createGain(); ng.gain.value=.9; ns.connect(bp); bp.connect(ng); ng.connect(dist); ns.start(t); ns.stop(t+1.5);
-   [[880,1.0],[932,.9],[1245,.7],[1661,.5]].forEach(function(f){ const o=ac.createOscillator(), og=ac.createGain(), lf=ac.createOscillator(), lg=ac.createGain();
-    o.type='sawtooth'; o.frequency.setValueAtTime(f[0]*1.4,t); o.frequency.exponentialRampToValueAtTime(f[0]*.55,t+1.3);
-    lf.frequency.value=23; lg.gain.value=f[0]*.06; lf.connect(lg); lg.connect(o.frequency);
-    og.gain.value=.35*f[1]; o.connect(og); og.connect(dist); o.start(t); o.stop(t+1.4); lf.start(t); lf.stop(t+1.4); });
-   const sb=ac.createOscillator(), sg=ac.createGain(); sb.type='sine'; sb.frequency.setValueAtTime(120,t); sb.frequency.exponentialRampToValueAtTime(28,t+.6);
-   sg.gain.setValueAtTime(1,t); sg.gain.exponentialRampToValueAtTime(.001,t+.8); sb.connect(sg); sg.connect(lim); sb.start(t); sb.stop(t+.85);
-   /* la musica tace per un attimo, poi torna */
-   if(master){ master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(0,t); master.gain.setTargetAtTime(LV[level]*.9,t+2.2,.4); }
+   const t0=ac.currentTime+.01, lim=ac.createDynamicsCompressor();
+   lim.threshold.value=-3; lim.ratio.value=20; lim.attack.value=.001; lim.release.value=.08; lim.connect(ac.destination);
+   const cv=new Float32Array(2048); for(let i=0;i<2048;i++){ const x=i/1023.5-1; cv[i]=Math.tanh(x*12); }
+   const len=Math.floor(ac.sampleRate*1.2), buf=ac.createBuffer(1,len,ac.sampleRate), d=buf.getChannelData(0); for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+   /* un colpo: urlo distorto + stridio metallico + botta nei bassi */
+   const hit=(t,dur,pitch)=>{
+    const out=ac.createGain(), dist=ac.createWaveShaper(); dist.curve=cv; dist.oversample='2x';
+    out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(1.3,t+.005); out.gain.setValueAtTime(1.3,t+dur*.7); out.gain.exponentialRampToValueAtTime(.001,t+dur);
+    dist.connect(out); out.connect(lim);
+    const ns=ac.createBufferSource(); ns.buffer=buf; const bp=ac.createBiquadFilter(); bp.type='bandpass'; bp.frequency.setValueAtTime(3200*pitch,t); bp.frequency.exponentialRampToValueAtTime(700,t+dur); bp.Q.value=1.4;
+    const ng=ac.createGain(); ng.gain.value=1; ns.connect(bp); bp.connect(ng); ng.connect(dist); ns.start(t); ns.stop(t+dur);
+    [[880,1],[932,.9],[1245,.8],[1661,.6],[2217,.4]].forEach(function(f){ const o=ac.createOscillator(), og=ac.createGain(), lf=ac.createOscillator(), lg=ac.createGain();
+     o.type='sawtooth'; o.frequency.setValueAtTime(f[0]*1.6*pitch,t); o.frequency.exponentialRampToValueAtTime(f[0]*.5,t+dur);
+     lf.frequency.value=29; lg.gain.value=f[0]*.08; lf.connect(lg); lg.connect(o.frequency);
+     og.gain.value=.4*f[1]; o.connect(og); og.connect(dist); o.start(t); o.stop(t+dur); lf.start(t); lf.stop(t+dur); });
+    const sb=ac.createOscillator(), sg=ac.createGain(); sb.type='sine'; sb.frequency.setValueAtTime(140,t); sb.frequency.exponentialRampToValueAtTime(25,t+.5);
+    sg.gain.setValueAtTime(1.4,t); sg.gain.exponentialRampToValueAtTime(.001,t+.7); sb.connect(sg); sg.connect(lim); sb.start(t); sb.stop(t+.75);
+   };
+   hit(t0,1.0,1); hit(t0+.8,.95,1.25);
+   if(master){ master.gain.cancelScheduledValues(t0); master.gain.setValueAtTime(0,t0); master.gain.setTargetAtTime(LV[level]*.9,t0+2.6,.4); }
+   if(fgain){ fgain.gain.cancelScheduledValues(t0); fgain.gain.setValueAtTime(0,t0); fgain.gain.setTargetAtTime(LV[level]*.75,t0+2.6,.4); }
    return true;
   }catch(e){ return false; }
  }
+
  /* effetti sonori degli scontri (sintetizzati): spari, fendenti, colpi, esplosioni, vetro che si rompe, fiamme, trasmissione.
     Passano dal master: seguono il volume scelto e tacciono con la musica spenta. */
  function sfx(kind,vol){
@@ -2687,7 +2702,12 @@ function render(){
  if(U.gh)h+=ghPanel();
  if(U.help&&HELP[U.help])h+='<div class="modal"><div class="mbox">'+head(HELP[U.help].t,'Che cos\'è')+'<div class="txt">'+md(HELP[U.help].x)+'</div>'+plq('Ho capito','help_x')+'</div></div>';
  if(U.menu)h+='<div class="modal"><div class="mbox">'+head('Menu','Partita in corso')+btn('Regole','m_rules','sec plq2')+btn('I personaggi','m_chars','sec plq2')+(U.scr==='og'?btn('Esci dalla partita online','o_leave','ghost'):btn(U.quit?'Conferma: abbandona':'Abbandona la partita','m_quit','ghost'))+plq('Chiudi','m_close')+'</div></div>';
+ /* i testi che si stanno scrivendo non si perdono quando la schermata si ridisegna */
+ const kept={}, ae=document.activeElement, foc=ae&&ae.id&&ae.tagName==='INPUT'?{id:ae.id,s:ae.selectionStart,e:ae.selectionEnd}:null;
+ app.querySelectorAll('input[id]').forEach(el=>{ if(el.type!=='checkbox'&&el.value)kept[el.id]=el.value; });
  app.innerHTML=h;
+ Object.keys(kept).forEach(id=>{ const el=document.getElementById(id); if(el&&!el.value){ el.value=kept[id]; try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){} } });
+ if(foc){ const el=document.getElementById(foc.id); if(el){ try{ el.focus({preventScroll:true}); el.setSelectionRange(foc.s,foc.e); }catch(e){} } }
  setPhaseBg(bk);
  if(TC.open)tcDraw();
  if(U.flip){ const fc=U.flip; U.flip=0; flipShow(fc); const c=$('.scr .card'); if(c)c.classList.add('flipin'); }
