@@ -8,7 +8,7 @@ vm.createContext(ctx);
 vm.runInContext(SRC+`
 function __set(x){ G=x; }
 function __get(){ return G; }
-Object.assign(this,{CHARS,TACT,CORR,CHAR_ORDER,STEALABLE,RIS,RMODE,rVal,abInfo,voteInfo,maxImp,alive,impAlive,innAlive,impOf,killTargets,spTargets,convTargets,risTargets,risAvg,voteOpts,MG,duelStart,duelLive,duelReady,duelScore,duelJudge,duelResolve,duelNext,WAKE,CABLES,wakeDue,wakeStart,wakeOrd,wakeAct,wakeReady,wakeResolve,wakeExile,ECO,ecoAct,ecoInfo});
+Object.assign(this,{CHARS,TACT,CORR,CHAR_ORDER,STEALABLE,RIS,RMODE,rVal,abInfo,endInfo,maxImp,alive,impAlive,innAlive,impOf,killTargets,spTargets,convTargets,risTargets,risAvg,voteOpts,MG,duelStart,duelLive,duelReady,duelScore,duelJudge,duelResolve,duelNext,WAKE,CABLES,wakeDue,wakeStart,wakeOrd,wakeAct,wakeReady,wakeResolve,wakeExile,wakeXv,wakeXend,VAS,histDay,duelLeave,nightAuto,safeToday,ECO,ecoAct,ecoInfo});
 `,ctx,{filename:'logic.js'});
 /* esegue fn con lo stato g di una stanza: il codice è sincrono, quindi una stanza alla volta */
 function withG(g,fn){ ctx.__set(g); try{ return fn(ctx); } finally{ ctx.__set(null); } }
